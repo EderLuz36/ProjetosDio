@@ -13,20 +13,20 @@ def rodar_injecao():
     );
     """
     cursor.execute(tabela_sql)
-    nome_ia = gerar_usuario_fake()
     quantidade_gerar = input("Quantos clientes deseja gerar e salvar no banco? ")
     if not quantidade_gerar.isdigit():
         print("Por favor, digite um número válido.")
         return
     for i in range(int(quantidade_gerar)):
         clima = random.choice(["frio", "temperado", "quente"])
-    cliente = {
-        "nome": nome_ia,
-        "gosto_clima": clima
-    }
-    json_para_banco = json.dumps(cliente, ensure_ascii=False)
-    sql = "INSERT INTO clientes (info) VALUES (%s)"
-    cursor.execute(sql, (json_para_banco,))
+        nome_ia = gerar_usuario_fake()
+        cliente = {
+            "nome": nome_ia,
+            "gosto_clima": clima
+        }
+        json_para_banco = json.dumps(cliente, ensure_ascii=False)
+        sql = "INSERT INTO clientes (info) VALUES (%s)"
+        cursor.execute(sql, (json_para_banco,))
     conn.commit()
     cursor.close()
     conn.close()
